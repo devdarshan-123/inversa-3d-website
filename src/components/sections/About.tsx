@@ -54,7 +54,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.8, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="group bg-ink p-10 transition-colors duration-500 hover:bg-white-04"
+              className="group glass p-10 transition-colors duration-500 hover:bg-white-04"
             >
               <div className="mb-8 font-mono text-xs text-white-40">0{i + 1}</div>
               <h3 className="mb-4 text-2xl font-medium">{p.title}</h3>

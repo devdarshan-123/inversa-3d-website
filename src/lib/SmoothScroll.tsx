@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import Lenis from 'lenis'
 import { gsap, ScrollTrigger, registerGsap } from './gsap'
 import { prefersReducedMotion } from './utils'
+import { worldState } from './worldState'
 
 /**
  * Wraps the app in Lenis smooth scrolling and keeps GSAP ScrollTrigger
@@ -11,7 +12,16 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     registerGsap()
 
-    if (prefersReducedMotion()) return
+    if (prefersReducedMotion()) {
+      // no Lenis, but the (static) world still wants a scroll progress signal
+      const onScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        worldState.progress = max > 0 ? window.scrollY / max : 0
+      }
+      onScroll()
+      window.addEventListener('scroll', onScroll, { passive: true })
+      return () => window.removeEventListener('scroll', onScroll)
+    }
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -24,7 +34,10 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     // expose for anchor navigation
     ;(window as unknown as { lenis?: Lenis }).lenis = lenis
 
-    lenis.on('scroll', ScrollTrigger.update)
+    lenis.on('scroll', (e: { progress: number }) => {
+      ScrollTrigger.update()
+      worldState.progress = e.progress
+    })
 
     const onRaf = (time: number) => lenis.raf(time * 1000)
     gsap.ticker.add(onRaf)

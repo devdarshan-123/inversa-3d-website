@@ -31,7 +31,7 @@ export function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative flex min-h-[240px] flex-col justify-between bg-ink p-8 transition-colors duration-500 hover:bg-white-04"
+              className="group relative flex min-h-[240px] flex-col justify-between glass p-8 transition-colors duration-500 hover:bg-white-04"
             >
               <div className="font-mono text-xs text-white-40">0{i + 1}</div>
               <div>

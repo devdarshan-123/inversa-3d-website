@@ -5,23 +5,16 @@ import { prefersReducedMotion } from '../../lib/utils'
 import { hero } from '../../data/content'
 import { RevealText } from '../ui/RevealText'
 import { MagneticButton } from '../ui/MagneticButton'
-import { Deferred3D } from '../three/Deferred3D'
 
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null)
-  const bgRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     registerGsap()
     if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      // parallax the 3D layer + fade content as the hero scrolls away
-      gsap.to(bgRef.current, {
-        yPercent: 18,
-        scale: 1.1,
-        ease: 'none',
-        scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
-      })
+      // fade + lift the content as the hero scrolls away (the persistent
+      // world canvas behind it handles the 3D parallax)
       gsap.to('[data-hero-content]', {
         yPercent: -20,
         opacity: 0,
@@ -34,13 +27,8 @@ export function Hero() {
 
   return (
     <div id="top" ref={ref} className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
-      {/* 3D layer */}
-      <div ref={bgRef} className="absolute inset-0">
-        <Deferred3D scene="hero" />
-      </div>
-
-      {/* vignette to seat type over the 3D */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_40%,transparent_40%,#000_92%)]" />
+      {/* vignette seats the type over the persistent world canvas */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_45%,transparent_38%,rgba(0,0,0,0.65)_92%)]" />
 
       <div
         data-hero-content
