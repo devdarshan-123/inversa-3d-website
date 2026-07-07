@@ -7,14 +7,20 @@
     color-scheme: dark;
   }
 
+  :root {
+    /* readability engine — raised while text is settled in view,
+       lowered during fast scroll so the world reveals itself */
+    --world-dim: 0.6;
+  }
+
   html {
-    background: #000;
+    background: #000000;
     /* Lenis drives scrolling; native smooth off to avoid conflict */
     scroll-behavior: auto;
   }
 
   body {
-    @apply bg-ink text-paper font-sans antialiased;
+    @apply bg-void text-ice font-sans antialiased;
     margin: 0;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
@@ -28,8 +34,8 @@
   }
 
   ::selection {
-    background: rgba(255, 255, 255, 0.85);
-    color: #000;
+    background: rgba(255, 255, 255, 0.9);
+    color: #000000;
   }
 
   h1, h2, h3, h4 {
@@ -70,6 +76,57 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
+
+  /* READABILITY ENGINE ------------------------------------------------ */
+
+  /* Adaptive veil between the 3D world (z0) and content (z10). Opacity is
+     driven by --world-dim: high when reading, low during fast scroll. */
+  .world-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 50% 42%, transparent 34%, rgba(0, 0, 0, 0.5) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 22%, transparent 72%, rgba(0, 0, 0, 0.75) 100%);
+    opacity: var(--world-dim);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Focus well — a feathered dark plate + depth blur that sits behind a text
+     block so type always wins over the moving world. Apply to content wells. */
+  .focus-well {
+    position: relative;
+    isolation: isolate;
+  }
+  .focus-well::before {
+    content: '';
+    position: absolute;
+    inset: -8% -6%;
+    z-index: -1;
+    background: radial-gradient(
+      100% 100% at 50% 50%,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.52) 45%,
+      transparent 78%
+    );
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    pointer-events: none;
+  }
+
+  /* HUD viewfinder — the signature spatial-OS frame */
+  .hud-tick {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    z-index: 70;
+    pointer-events: none;
+    border: 1px solid rgba(234, 240, 255, 0.28);
+  }
+  .glow-white {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 24px -4px rgba(255, 255, 255, 0.6);
+  }
 }
 
 @layer utilities {
@@ -101,6 +158,52 @@
     overflow: hidden;
     display: block;
   }
+
+  /* MORPHING CURSOR --------------------------------------------------- */
+  .cursor-orb {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 120;
+    pointer-events: none;
+    will-change: transform;
+    /* the orb: soft white core + white halo + depth shadow */
+    background: radial-gradient(circle at 38% 34%, #ffffff 0%, #e9edf3 45%, #b9c0cc 100%);
+    box-shadow:
+      0 0 14px -2px rgba(255, 255, 255, 0.65),
+      0 6px 18px -4px rgba(0, 0, 0, 0.6);
+    border-radius: 999px;
+  }
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 119;
+    pointer-events: none;
+    will-change: transform;
+    border-radius: 999px;
+    border: 1px solid rgba(234, 240, 255, 0.5);
+  }
+  .cursor-label {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 121;
+    pointer-events: none;
+    will-change: transform, opacity;
+    font-family: 'Space Mono', ui-monospace, monospace;
+    letter-spacing: 0.18em;
+  }
+
+  @keyframes hud-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  .animate-blink { animation: hud-blink 1.6s steps(2, start) infinite; }
+
+  /* flowing data along architecture links */
+  @keyframes dash-flow { to { stroke-dashoffset: -32; } }
+  .link-flow { stroke-dasharray: 3 7; animation: dash-flow 2.4s linear infinite; }
 }
 
 @media (prefers-reduced-motion: reduce) {

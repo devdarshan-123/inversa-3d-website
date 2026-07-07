@@ -1,5 +1,6 @@
 import { SmoothScroll } from './lib/SmoothScroll'
 import { CustomCursor } from './components/ui/CustomCursor'
+import { Hud } from './components/ui/Hud'
 import { WorldMount } from './components/three/WorldMount'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
@@ -21,6 +22,7 @@ export function App() {
       <CustomCursor />
       <WorldMount />
       <div className="grain" />
+      <Hud />
       <Navbar />
       <main className="relative z-10">
         <Hero />

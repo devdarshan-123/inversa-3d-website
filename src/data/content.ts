@@ -70,14 +70,14 @@ export const industries = [
 export const portfolio = [
   {
     name: 'Agreegain',
-    tags: ['Website', 'App Design', 'Dashboard'],
-    copy: 'A unified platform experience spanning marketing site, product app, and analytics dashboard.',
+    tags: ['Web Platform', 'Investor Dashboard', 'Mobile App'],
+    copy: 'A farming-investment platform where anyone can own, manage, and earn from agricultural assets — 14.25% to 22% annual returns, tracked live. We shipped the marketing site, investor dashboard, and mobile app as one system.',
     index: '01',
   },
   {
     name: 'Goa247',
-    tags: ['Website', 'App Design', 'Dashboard'],
-    copy: 'An end-to-end on-demand product — designed, built, and shipped as one seamless system.',
+    tags: ['Travel Platform', 'Booking Engine', 'Mobile App'],
+    copy: 'An end-to-end travel booking experience for Goa — stays, experiences, and transfers in one flow. Destination browser, booking dashboard, and a mobile app built and shipped end to end.',
     index: '02',
   },
 ] as const

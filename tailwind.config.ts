@@ -5,14 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // pure cinematic monochrome system
+        // SOFTWARE-OS system — pure black canvas, pure white type,
+        // soft white glow only (accent lives in bloom/light, never in hue)
         ink: '#000000',
+        void: '#000000',
+        deep: '#080808', // panel / recessed surfaces
+        panel: '#0D0D0D',
         paper: '#FFFFFF',
-        'white-70': 'rgba(255,255,255,0.7)',
-        'white-40': 'rgba(255,255,255,0.4)',
+        ice: '#FFFFFF', // display white
+        'white-70': 'rgba(255,255,255,0.72)',
+        'white-40': 'rgba(255,255,255,0.42)',
         'white-15': 'rgba(255,255,255,0.15)',
         'white-08': 'rgba(255,255,255,0.08)',
-        'white-04': 'rgba(255,255,255,0.04)',
+        'white-04': 'rgba(255,255,255,0.045)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],

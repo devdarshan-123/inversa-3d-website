@@ -8,6 +8,7 @@ export const worldState = {
   smoothAct: 0, // eased toward targetAct inside the render loop
   mx: 0, // pointer x, normalized -1..1
   my: 0, // pointer y, normalized -1..1
+  vel: 0, // smoothed scroll velocity px/s (readability engine → 3D)
 }
 
 // Section ids in scroll order → act index. Drives which "world" is active.

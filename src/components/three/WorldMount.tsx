@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { bindMouse, bindActObserver } from '../../lib/worldState'
 import { prefersReducedMotion } from '../../lib/utils'
+import { useReadabilityEngine } from '../../lib/readability'
 
 const WorldCanvas = lazy(() => import('./WorldCanvas'))
 
@@ -11,6 +12,7 @@ const WorldCanvas = lazy(() => import('./WorldCanvas'))
  */
 export function WorldMount() {
   const [ready, setReady] = useState(false)
+  useReadabilityEngine()
 
   useEffect(() => {
     bindMouse()
@@ -24,16 +26,19 @@ export function WorldMount() {
   }, [])
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
-      {/* base fill — guarantees pure black even before the canvas paints */}
-      <div className="absolute inset-0 bg-ink" />
-      {ready && !prefersReducedMotion() && (
-        <Suspense fallback={null}>
-          <WorldCanvas />
-        </Suspense>
-      )}
-      {/* readability veil so type stays crisp over the moving 3D */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_100%_at_50%_50%,transparent_30%,rgba(0,0,0,0.55)_100%)]" />
-    </div>
+    <>
+      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
+        {/* base fill — guarantees the void even before the canvas paints */}
+        <div className="absolute inset-0 bg-void" />
+        {ready && !prefersReducedMotion() && (
+          <Suspense fallback={null}>
+            <WorldCanvas />
+          </Suspense>
+        )}
+      </div>
+      {/* adaptive readability veil — opacity driven by scroll velocity so the
+          world reveals on travel and dims to let type win when settled */}
+      <div className="world-veil" aria-hidden />
+    </>
   )
 }

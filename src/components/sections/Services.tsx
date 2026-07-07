@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { services } from '../../data/content'
 import { Section, Eyebrow } from '../ui/Section'
-import { Deferred3D } from '../three/Deferred3D'
+import { SystemMap } from '../ui/SystemMap'
 import { RevealText } from '../ui/RevealText'
 
 export function Services() {
@@ -59,12 +59,9 @@ export function Services() {
           </ul>
         </div>
 
-        {/* right: 3D service galaxy */}
+        {/* right: live system map — capabilities wired into one architecture */}
         <div className="relative h-[420px] w-full lg:h-[560px]">
-          <Deferred3D scene="galaxy" />
-          <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[0.6rem] uppercase tracking-eyebrow text-white-40">
-            Hover a node
-          </div>
+          <SystemMap active={hovered} />
         </div>
       </div>
     </Section>

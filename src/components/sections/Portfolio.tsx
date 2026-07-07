@@ -5,8 +5,9 @@ import { Section, Eyebrow } from '../ui/Section'
 import { RevealText } from '../ui/RevealText'
 
 /* ------------------------------------------------------------------ *
- * Generated, monochrome device mockups. No external image assets —
- * every visual is drawn with CSS + inline SVG so nothing renders blank.
+ * Case-study device mockups. Monochrome chrome (Apple pattern) framing
+ * REAL self-hosted assets: Agreegain's own logo + brand facts, and real
+ * Goa travel photography. Assets live in /public/portfolio.
  * ------------------------------------------------------------------ */
 
 function BrowserChrome({ url, children }: { url: string; children: React.ReactNode }) {
@@ -40,36 +41,47 @@ const Line = ({ w = 'w-full', h = 'h-2' }: { w?: string; h?: string }) => (
   <div className={`${w} ${h} rounded-full bg-white-08`} />
 )
 
-/* --- Agreegain: commodity/agri trading analytics --- */
+/* --- Agreegain: farming-investment platform (real logo + real facts) --- */
 function AgreegainScreens() {
+  const holdings = [
+    { name: 'Mango Orchard · Ratnagiri', apy: '22.0%' },
+    { name: 'Teak Plantation · Kolar', apy: '18.5%' },
+    { name: 'Sugarcane · Belgaum', apy: '14.25%' },
+  ]
   return (
     <div className="absolute inset-0 flex items-end gap-4 p-5">
       <div className="flex-1">
-        <BrowserChrome url="agreegain.io/dashboard">
+        <BrowserChrome url="agreegain.in/dashboard">
           <div className="flex h-full flex-col gap-3 p-4">
             <div className="flex items-center justify-between">
-              <div className="space-y-1.5">
-                <Line w="w-24" h="h-2.5" />
-                <Line w="w-16" h="h-1.5" />
-              </div>
+              <img src="/portfolio/agreegain-logo.png" alt="Agreegain" className="h-4 w-auto object-contain" draggable={false} />
               <div className="flex gap-2">
-                {['Yield', 'Trade', 'Supply'].map((t) => (
+                {['Own', 'Manage', 'Earn'].map((t) => (
                   <span key={t} className="rounded-full border border-white-15 px-2 py-0.5 font-mono text-[0.5rem] text-white-40">{t}</span>
                 ))}
               </div>
             </div>
-            {/* line chart */}
+            {/* portfolio value + growth chart */}
             <div className="relative flex-1 rounded-lg border border-white-08 bg-white-04 p-3">
-              <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="h-full w-full">
-                <polyline points="0,80 40,60 80,68 120,40 160,52 200,24 240,36 300,10" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5" />
-                <polyline points="0,90 40,84 80,86 120,72 160,78 200,66 240,70 300,58" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+              <div className="mb-1 flex items-end justify-between">
+                <div>
+                  <div className="font-mono text-[0.5rem] uppercase tracking-widest text-white-40">Portfolio value</div>
+                  <div className="font-display text-lg leading-none text-paper">₹ 48,20,640</div>
+                </div>
+                <span className="rounded-full bg-paper px-2 py-0.5 font-mono text-[0.5rem] text-ink">+18.9% APY</span>
+              </div>
+              <svg viewBox="0 0 300 70" preserveAspectRatio="none" className="h-[52%] w-full">
+                <polyline points="0,60 40,52 80,54 120,36 160,42 200,22 240,28 300,8" fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth="1.5" />
+                <polyline points="0,66 40,62 80,63 120,54 160,58 200,50 240,52 300,44" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
               </svg>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {['+24.6%', '1.2M t', '98.4%'].map((v) => (
-                <div key={v} className="rounded-md border border-white-08 bg-white-04 p-2">
-                  <div className="font-display text-xs text-paper">{v}</div>
-                  <Line w="w-8" h="h-1" />
+            {/* real holdings with real return band */}
+            <div className="space-y-1.5">
+              {holdings.map((h) => (
+                <div key={h.name} className="flex items-center gap-2 rounded-md border border-white-08 bg-white-04 px-2 py-1.5">
+                  <img src="/portfolio/agreegain-invest.png" alt="" className="h-3.5 w-3.5 object-contain opacity-80" draggable={false} />
+                  <span className="flex-1 truncate font-mono text-[0.55rem] text-white-70">{h.name}</span>
+                  <span className="font-mono text-[0.55rem] text-paper">{h.apy}</span>
                 </div>
               ))}
             </div>
@@ -78,50 +90,66 @@ function AgreegainScreens() {
       </div>
       <Phone>
         <div className="flex h-full flex-col gap-2 p-2.5 pt-5">
-          <Line w="w-14" h="h-2" />
+          <img src="/portfolio/agreegain-logo.png" alt="Agreegain" className="h-3 w-auto self-start object-contain" draggable={false} />
           <div className="rounded-md border border-white-08 bg-white-04 p-2">
-            <div className="mb-1 font-display text-[0.6rem] text-paper">Live price</div>
-            <svg viewBox="0 0 120 40" className="h-8 w-full"><polyline points="0,30 20,22 40,26 60,12 80,18 100,6 120,10" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="1.5" /></svg>
+            <div className="font-mono text-[0.5rem] uppercase tracking-widest text-white-40">Total earnings</div>
+            <div className="font-display text-sm text-paper">₹ 3,64,120</div>
+            <svg viewBox="0 0 120 34" className="mt-1 h-7 w-full"><polyline points="0,28 20,20 40,24 60,10 80,16 100,5 120,8" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5" /></svg>
           </div>
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="flex items-center gap-2 rounded-md bg-white-04 p-1.5">
-              <span className="h-4 w-4 rounded bg-white-08" />
+          {holdings.map((h) => (
+            <div key={h.name} className="flex items-center gap-2 rounded-md bg-white-04 p-1.5">
+              <img src="/portfolio/agreegain-money.png" alt="" className="h-4 w-4 object-contain opacity-80" draggable={false} />
               <div className="flex-1 space-y-1"><Line w="w-full" h="h-1" /><Line w="w-2/3" h="h-1" /></div>
+              <span className="font-mono text-[0.5rem] text-paper">{h.apy}</span>
             </div>
           ))}
+          <div className="mt-auto flex items-center gap-2 rounded-md border border-white-08 bg-white-04 p-1.5">
+            <img src="/portfolio/agreegain-inv1.jpeg" alt="Investor" className="h-6 w-6 rounded-full object-cover" draggable={false} />
+            <div className="flex-1 space-y-1"><Line w="w-2/3" h="h-1" /><Line w="w-1/3" h="h-1" /></div>
+          </div>
         </div>
       </Phone>
     </div>
   )
 }
 
-/* --- Goa247: travel booking platform --- */
+/* --- Goa247: travel booking platform (real Goa photography) --- */
 function GoaScreens() {
+  const stays = [
+    { img: '/portfolio/goa2.jpg', name: 'Palolem Beach Villa', price: '₹ 6,400' },
+    { img: '/portfolio/goa3.jpg', name: 'Anjuna Cliff Suite', price: '₹ 4,900' },
+    { img: '/portfolio/goa4.jpg', name: 'Fort Aguada Retreat', price: '₹ 8,200' },
+  ]
   return (
     <div className="absolute inset-0 flex items-end gap-4 p-5">
       <div className="flex-1">
-        <BrowserChrome url="goa247.com/book">
+        <BrowserChrome url="goa247.com">
           <div className="flex h-full flex-col gap-3 p-4">
-            {/* hero band */}
-            <div className="relative h-1/2 overflow-hidden rounded-lg border border-white-08 bg-[radial-gradient(120%_120%_at_20%_0%,rgba(255,255,255,0.14),transparent_60%)]">
-              <div className="absolute bottom-3 left-3 space-y-1.5">
-                <Line w="w-28" h="h-3" />
-                <Line w="w-20" h="h-1.5" />
+            {/* hero — real Goa photograph */}
+            <div className="relative h-1/2 overflow-hidden rounded-lg border border-white-08">
+              <img src="/portfolio/goa1.jpg" alt="Goa coastline" className="h-full w-full object-cover" loading="lazy" draggable={false} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+              <div className="absolute bottom-3 left-3">
+                <div className="font-display text-sm font-medium text-white">Goa, all in one place</div>
+                <div className="font-mono text-[0.5rem] text-white/70">Stays · Experiences · Transfers</div>
               </div>
               <div className="absolute bottom-3 right-3 rounded-full bg-paper px-3 py-1 font-mono text-[0.5rem] text-ink">Book now</div>
             </div>
             {/* search bar */}
-            <div className="flex items-center gap-2 rounded-full border border-white-15 bg-white-04 px-3 py-2">
-              <Line w="w-16" h="h-1.5" /><span className="h-3 w-px bg-white-15" />
-              <Line w="w-12" h="h-1.5" /><span className="h-3 w-px bg-white-15" />
-              <Line w="w-10" h="h-1.5" />
+            <div className="flex items-center gap-2 rounded-full border border-white-15 bg-white-04 px-3 py-2 font-mono text-[0.5rem] text-white-40">
+              <span>North Goa</span><span className="h-3 w-px bg-white-15" />
+              <span>Fri — Sun</span><span className="h-3 w-px bg-white-15" />
+              <span>2 guests</span>
               <span className="ml-auto h-4 w-4 rounded-full bg-paper" />
             </div>
             <div className="grid grid-cols-3 gap-2">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="overflow-hidden rounded-md border border-white-08 bg-white-04">
-                  <div className="h-8 bg-[linear-gradient(120deg,rgba(255,255,255,0.12),transparent)]" />
-                  <div className="space-y-1 p-1.5"><Line w="w-full" h="h-1" /><Line w="w-1/2" h="h-1" /></div>
+              {stays.map((s) => (
+                <div key={s.name} className="overflow-hidden rounded-md border border-white-08 bg-white-04">
+                  <img src={s.img} alt={s.name} className="h-9 w-full object-cover" loading="lazy" draggable={false} />
+                  <div className="flex items-center justify-between p-1.5">
+                    <span className="truncate font-mono text-[0.45rem] text-white-70">{s.name.split(' ')[0]}</span>
+                    <span className="font-mono text-[0.45rem] text-paper">{s.price}</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -130,13 +158,16 @@ function GoaScreens() {
       </div>
       <Phone>
         <div className="flex h-full flex-col gap-2 p-2.5 pt-5">
-          <div className="h-16 rounded-md bg-[radial-gradient(120%_120%_at_30%_0%,rgba(255,255,255,0.16),transparent_60%)] border border-white-08" />
-          <Line w="w-20" h="h-2" />
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="flex items-center gap-2 rounded-md bg-white-04 p-1.5">
-              <span className="h-6 w-6 rounded bg-white-08" />
+          <div className="relative h-16 overflow-hidden rounded-md border border-white-08">
+            <img src="/portfolio/goa4.jpg" alt="Goa" className="h-full w-full object-cover" loading="lazy" draggable={false} />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <span className="absolute bottom-1.5 left-2 font-display text-[0.65rem] text-white">Explore Goa</span>
+          </div>
+          {stays.map((s) => (
+            <div key={s.name} className="flex items-center gap-2 rounded-md bg-white-04 p-1.5">
+              <img src={s.img} alt="" className="h-6 w-6 rounded object-cover" loading="lazy" draggable={false} />
               <div className="flex-1 space-y-1"><Line w="w-full" h="h-1" /><Line w="w-1/2" h="h-1" /></div>
-              <span className="font-mono text-[0.5rem] text-white-40">₹</span>
+              <span className="font-mono text-[0.5rem] text-paper">{s.price}</span>
             </div>
           ))}
           <div className="mt-auto rounded-full bg-paper py-1.5 text-center font-mono text-[0.5rem] text-ink">Confirm booking</div>

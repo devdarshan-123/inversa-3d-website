@@ -32,7 +32,7 @@ export function Hero() {
 
       <div
         data-hero-content
-        className="container-x relative flex h-full flex-col justify-center pt-20"
+        className="container-x focus-well relative flex h-full flex-col justify-center pt-20"
       >
         <motion.div
           initial={{ opacity: 0 }}
@@ -40,10 +40,10 @@ export function Hero() {
           transition={{ delay: 0.4, duration: 1 }}
           className="eyebrow mb-8"
         >
-          {hero.eyebrow} — Elite Software Development
+          {hero.eyebrow} <span className="text-white-40">//</span> Elite Software Development
         </motion.div>
 
-        <h1 className="max-w-[16ch] font-display font-medium">
+        <h1 className="max-w-[16ch] font-display font-medium text-ice">
           <RevealText as="span" className="block text-hero text-white-70" delay={0.3}>
             {hero.titleTop}
           </RevealText>
