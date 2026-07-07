@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background: #000;
+    /* Lenis drives scrolling; native smooth off to avoid conflict */
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-ink text-paper font-sans antialiased;
+    margin: 0;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* hide native cursor on devices that support the custom one */
+  @media (hover: hover) and (pointer: fine) {
+    body {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    background: rgba(255, 255, 255, 0.85);
+    color: #000;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-medium;
+    text-wrap: balance;
+  }
+
+  /* Lenis recommended styles */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1500px] px-6 md:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.7rem] uppercase tracking-eyebrow text-white-40;
+  }
+
+  /* thin luxury divider */
+  .hairline {
+    @apply h-px w-full bg-white-08;
+  }
+
+  /* subtle glass surface, used sparingly */
+  .glass {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+@layer utilities {
+  /* film grain overlay */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain-shift 8s steps(4) infinite;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* drifting perspective grid for the contact terminal */
+  @keyframes grid-drift {
+    to {
+      background-position: 0 64px;
+    }
+  }
+
+  /* used by RevealText — start hidden to prevent FOUC before GSAP hydrates */
+  .reveal-line-mask {
+    overflow: hidden;
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
